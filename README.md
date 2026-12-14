@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Douyin data with Python or curl. You can search videos by keyword, read video details and comments, and look up a creator's profile and posts. You need one EveryInfra API key. You do not need a Douyin account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $8.33 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Douyin API has 50 capabilities; 43 are available now. All are listed on the platform page: <https://everyinfra.com/en/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+This repo reads public Douyin data with Python or curl. You can search videos by keyword, read video details and comments, and look up a creator's profile and posts. You need one EveryInfra API key. You do not need a Douyin account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $8.33 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Douyin API has 50 capabilities; 43 are available now. All are listed on the platform page: <https://everyinfra.com/en/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -23,7 +23,7 @@ python main.py posts <user_id> --out posts.csv
 - Take the video link from the `url` field of a `search` result.
 - For `user` and `posts`, use the `author_id` from a `search` result as `user_id`. It is a secUid that starts with MS4w. Nicknames and short numeric Douyin IDs do not work.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -61,7 +61,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server/douyin?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server/douyin?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_mcp>
 
 ### Price
 
@@ -75,8 +75,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 
 - Billing is per call, about $0.00056 to $0.0083 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - `comments` is billed by the rows you ask for: every 20 rows count as one call, and blocks that come back with no rows are not charged.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
-- Prices for the other 38 available Douyin capabilities are on the platform page: <https://everyinfra.com/en/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_pricing>
+- Prices for the other 38 available Douyin capabilities are on the platform page: <https://everyinfra.com/en/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -113,7 +113,7 @@ These are the fields that the 5 capabilities returned in our test. Each meaning 
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 | `image_urls` | Array of image links in the platform's display order; absent when there are no images. |
 
-All parameters and fields: <https://everyinfra.com/en/douyin-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+All parameters and fields: <https://everyinfra.com/en/douyin-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_fields_search>
 
 #### `video` (video details)
 
@@ -160,7 +160,7 @@ All parameters and fields: <https://everyinfra.com/en/douyin-api/search?utm_sour
 | `hashtags` | Hashtags in the text, in order of appearance; absent when there are none. |
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 
-All parameters and fields: <https://everyinfra.com/en/douyin-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+All parameters and fields: <https://everyinfra.com/en/douyin-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_fields_video>
 
 #### `comments` (comments)
 
@@ -187,7 +187,7 @@ All parameters and fields: <https://everyinfra.com/en/douyin-api/video?utm_sourc
 | `images` | Array of image links in the platform's display order; absent when there are no images. |
 | `sticker_url` | Link to the sticker image in the comment (`comments`); absent when the comment has no sticker. |
 
-All parameters and fields: <https://everyinfra.com/en/douyin-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+All parameters and fields: <https://everyinfra.com/en/douyin-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_fields_comments>
 
 #### `profile` (profile or object details)
 
@@ -212,7 +212,7 @@ All parameters and fields: <https://everyinfra.com/en/douyin-api/comments?utm_so
 | `age` | Age of the account owner (profile; present only when made public). |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/douyin-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+All parameters and fields: <https://everyinfra.com/en/douyin-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -246,7 +246,7 @@ All parameters and fields: <https://everyinfra.com/en/douyin-api/profile?utm_sou
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 | `duration_seconds` | Duration in seconds. null for content that is not video or audio. |
 
-All parameters and fields: <https://everyinfra.com/en/douyin-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+All parameters and fields: <https://everyinfra.com/en/douyin-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_fields_user_posts>
 
 ### Douyin open platform vs. this API
 
@@ -265,11 +265,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_faq>
 
 **Can I connect the Douyin API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server/douyin?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>. An agent can then search Douyin content, read comments, and look up accounts by itself.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server/douyin?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_faq>. An agent can then search Douyin content, read comments, and look up accounts by itself.
 
 **What legal points apply when I use Douyin data?**
 
@@ -323,7 +323,7 @@ The EveryInfra Douyin API has 50 capabilities; 43 are available now:
 - collection posts
 - live room
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=en_faq>
 
 ### Tested
 
@@ -339,7 +339,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读抖音公开数据：按关键词搜视频，读视频详情和评论，查作者主页和他发布的作品。只需一把 EveryInfra API Key，不用抖音账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $8.33，失败和空结果不收费。抖音共 50 个能力，其中 43 个现在可用：<https://everyinfra.com/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+本仓库用 Python 或 curl 读抖音公开数据：按关键词搜视频，读视频详情和评论，查作者主页和他发布的作品。只需一把 EveryInfra API Key，不用抖音账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $8.33，失败和空结果不收费。抖音共 50 个能力，其中 43 个现在可用：<https://everyinfra.com/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -358,7 +358,7 @@ python main.py posts <user_id> --out posts.csv
 - 视频链接用 `search` 结果里的 `url`。
 - `user` 和 `posts` 的 `user_id` 用 `search` 结果里的 `author_id`，是以 MS4w 开头的 secUid；昵称和短数字抖音号不能用。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -396,7 +396,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server/douyin?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server/douyin?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -410,8 +410,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 - 按调用次数计费，每次约 $0.00056 到 $0.0083；失败、空结果、参数错误和鉴权失败都不收费。
 - `comments` 按要的条数计费，每 20 条算一次调用，没返回数据的部分不收费。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
-- 抖音其他 38 个可用能力的单价见平台页 <https://everyinfra.com/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_pricing>
+- 抖音其他 38 个可用能力的单价见平台页 <https://everyinfra.com/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -448,7 +448,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `duration_seconds` | 时长，单位秒。 |
 | `image_urls` | 图片链接数组，按平台展示顺序；没有图片时不出现这个字段。 |
 
-完整参数和字段：<https://everyinfra.com/douyin-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+完整参数和字段：<https://everyinfra.com/douyin-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_fields_search>
 
 #### `video`（视频详情）
 
@@ -495,7 +495,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `hashtags` | 正文里的话题标签数组，按出现顺序；没有时不出现这个字段。 |
 | `duration_seconds` | 时长，单位秒。 |
 
-完整参数和字段：<https://everyinfra.com/douyin-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+完整参数和字段：<https://everyinfra.com/douyin-api/video?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_fields_video>
 
 #### `comments`（评论）
 
@@ -522,7 +522,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `images` | 图片链接数组，按平台展示顺序；没有图片时不出现这个字段。 |
 | `sticker_url` | 评论里的表情贴纸图片链接（comments）；没有贴纸时没有这个键。 |
 
-完整参数和字段：<https://everyinfra.com/douyin-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+完整参数和字段：<https://everyinfra.com/douyin-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_fields_comments>
 
 #### `profile`（主页或对象详情）
 
@@ -547,7 +547,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `age` | 账号主人年龄（profile；公开了才有）。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/douyin-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+完整参数和字段：<https://everyinfra.com/douyin-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -581,7 +581,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 | `duration_seconds` | 时长，单位秒。 |
 
-完整参数和字段：<https://everyinfra.com/douyin-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+完整参数和字段：<https://everyinfra.com/douyin-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_fields_user_posts>
 
 ### 和抖音开放平台的区别
 
@@ -600,11 +600,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_faq>
 
 **能把抖音接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server/douyin?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>。Agent 能自己搜抖音内容、读评论、查账号。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server/douyin?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_faq>。Agent 能自己搜抖音内容、读评论、查账号。
 
 **用抖音数据要注意哪些合规问题？**
 
@@ -612,7 +612,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到抖音的哪些数据？**
 
-抖音有 50 个能力，其中 43 个现在可用：关键词搜索、主页或对象详情、用户内容、视频详情、评论、评论回复、热榜、视频文稿、达人搜索、达人粉丝画像、达人涨粉趋势、同类达人对比、星图达人搜索、星图达人分析、星图达人报价、星图达人榜单、商品搜索、店铺商品、商品详情、直播商品搜索、话题搜索、话题详情、热点宝视频热榜、热点宝低粉爆款榜、热点宝高完播率榜、热点宝搜索热榜、热点宝账号搜索、搜索联想词、热点宝上升热点榜、热点宝挑战热榜、热点宝话题热榜、音乐详情、批量查作品、批量查作者、作品下载链接、相关推荐作品、作品数据历史、用某段音乐的作品、链接识别、热榜历史、作者的合集、合集里的作品、直播间。每个能力的参数和返回字段见平台页 <https://everyinfra.com/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api>
+抖音有 50 个能力，其中 43 个现在可用：关键词搜索、主页或对象详情、用户内容、视频详情、评论、评论回复、热榜、视频文稿、达人搜索、达人粉丝画像、达人涨粉趋势、同类达人对比、星图达人搜索、星图达人分析、星图达人报价、星图达人榜单、商品搜索、店铺商品、商品详情、直播商品搜索、话题搜索、话题详情、热点宝视频热榜、热点宝低粉爆款榜、热点宝高完播率榜、热点宝搜索热榜、热点宝账号搜索、搜索联想词、热点宝上升热点榜、热点宝挑战热榜、热点宝话题热榜、音乐详情、批量查作品、批量查作者、作品下载链接、相关推荐作品、作品数据历史、用某段音乐的作品、链接识别、热榜历史、作者的合集、合集里的作品、直播间。每个能力的参数和返回字段见平台页 <https://everyinfra.com/douyin-api?utm_source=github&utm_medium=example_repo&utm_campaign=douyin-api&utm_content=zh_faq>
 
 ### 实测记录
 
